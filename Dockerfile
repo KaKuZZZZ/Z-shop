@@ -19,6 +19,6 @@ RUN yarn install --frozen-lockfile
 
 COPY . .
 
-RUN yarn prisma generate
+RUN DATABASE_URL="postgresql://postgres:postgres@localhost:5432/z_shop" yarn prisma generate
 
 CMD ["sh", "-c", "yarn prisma migrate deploy && node index.js"]
