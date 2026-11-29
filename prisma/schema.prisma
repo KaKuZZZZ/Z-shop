@@ -1,0 +1,38 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// 購入情報
+model Purchase {
+  id          Int            @id @default(autoincrement())
+  purchasedBy String         @db.VarChar(255)
+  total       Int
+  createdAt   DateTime       @db.Timestamptz(6) @default(now())
+
+  items       PurchaseItem[]
+
+  @@index([purchasedBy, createdAt])
+}
+
+// 購入商品情報
+model PurchaseItem {
+  id         Int      @id @default(autoincrement())
+  purchaseId Int
+  productId  Int
+  name       String   @db.VarChar(255)
+  price      Int
+  quantity   Int
+
+  purchase   Purchase @relation(fields: [purchaseId], references: [id], onDelete: Cascade)
+}

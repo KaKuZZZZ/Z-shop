@@ -1,0 +1,154 @@
+:root {
+  --color-bg: #202529;
+  --color-card: #30383d;
+  --color-orange: #e58b35;
+  --color-teal: #16b8a6;
+  --color-text: #f1f3f4;
+  --color-muted: #aeb9be;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: sans-serif;
+}
+
+.shop-header {
+  background-color: var(--color-orange);
+  padding: 8px 0;
+}
+
+.shop-header .navbar-brand {
+  color: #202020;
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.shop-header .navbar-brand:hover {
+  color: #ffffff;
+}
+
+.shop-header .btn {
+  font-weight: bold;
+}
+
+.shop-title {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.shop-description {
+  color: var(--color-muted);
+  margin-top: 12px;
+}
+
+.product-card {
+  background-color: var(--color-card);
+  color: var(--color-text);
+  border: 1px solid #465157;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.product-image {
+  width: 100%;
+  height: 180px;
+  background-color: #252c30;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 12px;
+}
+
+.product-card .card-body {
+  padding: 20px;
+}
+
+.product-card .card-title {
+  font-weight: bold;
+}
+
+.product-card .card-text {
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.product-price {
+  color: var(--color-teal);
+  font-size: 22px;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+.product-card .form-label {
+  color: var(--color-muted);
+}
+
+.product-card .form-select {
+  background-color: #202529;
+  color: var(--color-text);
+  border-color: #59666c;
+}
+
+.product-card .form-select:focus {
+  border-color: var(--color-teal);
+  box-shadow: 0 0 0 0.2rem rgba(22, 184, 166, 0.2);
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantity-input {
+  width: 70px;
+  text-align: center;
+}
+
+.quantity-control button {
+  width: 40px;
+  height: 38px;
+  font-size: 18px;
+}
+
+.quantity-input::-webkit-inner-spin-button,
+.quantity-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.quantity-input {
+  -moz-appearance: textfield;
+}
+
+@media (max-width: 576px) {
+  .shop-header .container-fluid {
+    padding: 0 12px;
+  }
+
+  .shop-header .navbar-brand {
+    font-size: 19px;
+  }
+
+  .shop-header .btn {
+    font-size: 11px;
+    padding: 6px 8px;
+  }
+}
