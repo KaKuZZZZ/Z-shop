@@ -12,3 +12,13 @@ ENV LANG=ja_JP.UTF-8
 ENV TZ=Asia/Tokyo
 
 WORKDIR /app
+
+COPY package.json yarn.lock ./
+
+RUN yarn install --frozen-lockfile
+
+COPY . .
+
+RUN yarn prisma generate
+
+CMD ["sh", "-c", "yarn prisma migrate deploy && node index.js"]
